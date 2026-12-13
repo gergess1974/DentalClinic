@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>د خالد نبيل — طبيب أسنان</title>
+<title>تطبيق عيادة الأسنان</title>
 <meta name="theme-color" content="#0f766e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="عيادة د. خالد">
+<meta name="apple-mobile-web-app-title" content="عيادة الأسنان">
 <meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-180.png">
@@ -356,18 +356,18 @@ body.locked .app-head,body.locked .nav,body.locked .wrap.screen,body.locked .fab
    هوية النسخة — المكان الوحيد الذي تُكتب فيه الأسماء والترخيص
    ================================================================ */
 var BRAND={
-  appTitle:'عيادة د خالد نبيل — طبيب أسنان',   /* عنوان الصفحة في المتصفح */
-  name:'د خالد نبيل',                          /* اسم الطبيب أعلى التطبيق وفي التقارير */
-  role:'طبيب أسنان',                           /* التخصص بجوار الاسم */
+  appTitle:'تطبيق عيادة الأسنان',   /* عنوان الصفحة في المتصفح */
+  name:'عيادة أسنان',                          /* اسم الطبيب أعلى التطبيق وفي التقارير */
+  role:'',                                    /* التخصص بجوار الاسم — اتركه '' ليظهر الاسم وحده */
   clinic:'',                                   /* اسم العيادة الافتراضي. اتركه '' فيُستخدم «عيادة + اسم الطبيب»،
                                                   ويظهر سطر العيادة في الرأس والتقارير فقط بعد كتابته في الإعدادات */
-  dedication:'إهداء من جرجس مكرم',             /* سطر الإهداء، اتركه '' لإخفائه */
+  dedication:'',             /* سطر الإهداء، اتركه '' لإخفائه */
   design:'تصميم: جرجس مكرم',                   /* سطر التصميم في «عن التطبيق» */
   /* نسخة البيع: ضع هنا «نسخة مرخّصة لعيادة واحدة، لا يجوز إعادة بيعها أو توزيعها»
      وفي نسخة الإهداء اتركه فارغًا ''. */
   license:''
 };
-var KEY='khaled_clinic_v1';
+var KEY='dental_clinic_v1';
 var LBKEY='khaled_clinic_lastbackup';
 var LOCKKEY='khaled_clinic_lock';
 var PREKEY='khaled_clinic_prerestore';
@@ -431,7 +431,7 @@ function docName(){var s=String(ident.doctor||'').trim();return s||BRAND.name;}
 function clinicName(){return String(ident.clinic||'').trim();}
 function clinicDefault(){return BRAND.clinic||('عيادة '+BRAND.name);}
 /* السطر الذي يظهر في تذييل التقارير واسم ملف النسخة: العيادة إن كُتبت، وإلا «عيادة + اسم الطبيب» */
-function appLabel(){return clinicName()||('عيادة '+docName());}
+function appLabel(){var c=clinicName();if(c)return c;var d=docName();return d.indexOf('عيادة')===0?d:'عيادة '+d;}
 
 /* ---------- ترحيل النسخة القديمة ----------
    في النسخة القديمة كان المريض نفسه زيارة واحدة: اسم + تاريخ + تشخيص + مبلغ + دفعات.
