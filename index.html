@@ -384,7 +384,9 @@ var BRAND={
   design:'تصميم: جرجس مكرم',                   /* سطر التصميم في «عن التطبيق» */
   /* نسخة البيع: ضع هنا «نسخة مرخّصة لعيادة واحدة، لا يجوز إعادة بيعها أو توزيعها»
      وفي نسخة الإهداء اتركه فارغًا ''. */
-  license:''
+  license:'نسخة مرخّصة لعيادة واحدة. التصميم والبرمجة: جرجس مكرم. لا يجوز إعادة البيع أو التوزيع.',
+  contact:'m.me/gergess.makram.7',            /* رابط التواصل الذي يظهر في «عن التطبيق» — اتركه '' لإخفائه */
+  contactLabel:'للتواصل والاستفسار: '
 };
 var KEY='dental_clinic_v1';
 var LBKEY='dental_clinic_lastbackup';
@@ -990,6 +992,7 @@ function viewBackup(){
   h+=viewLockCard();
   h+='<div class="card"><h2>عن التطبيق</h2><div class="muted small">الإصدار '+APPVER+' · يعمل بدون إنترنت · البيانات على الجهاز فقط.</div>'+
     (BRAND.design?'<div class="lic">'+esc(BRAND.design)+'</div>':'')+
+    (BRAND.contact?'<div class="muted small" style="margin-top:8px">'+esc(BRAND.contactLabel||'')+'<a href="https://'+esc(BRAND.contact)+'" target="_blank" rel="noopener" style="color:#0f766e;font-weight:700">'+esc(BRAND.contact)+'</a></div>':'')+
     (BRAND.license?'<div class="licn">'+esc(BRAND.license)+'</div>':'')+
     '</div>';
   return h;
