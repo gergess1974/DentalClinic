@@ -1,10 +1,10 @@
 /* خدمة العمل دون إنترنت — عيادة الأسنان */
-/* الإصدار 4: صار اسم الطبيب واسم العيادة يُكتبان من داخل التطبيق (بياناتي ← اسم الطبيب واسم العيادة)
+/* الإصدار 5: يحدّث نفسه من الشبكة أولاً، ويحذف كاش النسخة القديمة المشتركة. كان الإصدار 4: صار اسم الطبيب واسم العيادة يُكتبان من داخل التطبيق (بياناتي ← اسم الطبيب واسم العيادة)
    ويُحفظان على الجهاز في مفتاح مستقل، ويظهران في الرأس والتقارير والإيصالات واسم ملف النسخة.
    رقم كاش جديد حتى تصل التحديثات إلى الهواتف المثبّتة.
    هذا الملف يمسح كاش هذا التطبيق فقط (المبدوء بـ dental-clinic-)
    ولا يمسّ كاش أي تطبيق آخر على نفس النطاق. */
-var CACHE = 'dental-clinic-v1';
+var CACHE = 'dental-clinic-v2';
 var PREFIX = 'dental-clinic-';
 var ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 
@@ -25,6 +25,8 @@ self.addEventListener('activate', function (e) {
     caches.keys().then(function (keys) {
       return Promise.all(keys.map(function (k) {
         if (k.indexOf(PREFIX) === 0 && k !== CACHE) return caches.delete(k);
+        /* نسخة قديمة من هذا التطبيق كانت تُخزَّن باسم khaled-clinic- قبل فصل النسخ: تُحذف مرة واحدة */
+        if (k.indexOf('khaled-clinic-') === 0) return caches.delete(k);
         return null;
       }));
     }).then(function () { return self.clients.claim(); })
@@ -39,8 +41,13 @@ self.addEventListener('fetch', function (e) {
   if (url.origin !== self.location.origin) return;
   if (req.mode === 'navigate') {
     e.respondWith(
-      caches.match('./index.html').then(function (r) { return r || fetch(req); })
-        .catch(function () { return caches.match('./index.html'); })
+      fetch(req).then(function (res) {
+        if (res && res.ok) {
+          var copy = res.clone();
+          caches.open(CACHE).then(function (c) { c.put('./index.html', copy); });
+        }
+        return res;
+      }).catch(function () { return caches.match('./index.html'); })
     );
     return;
   }
