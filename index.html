@@ -285,6 +285,25 @@ body.locked .app-head,body.locked .nav,body.locked .wrap.screen,body.locked .fab
 }
 </style>
 </head>
+<script>
+/* ترحيل لمرة واحدة: حذف كاش النسخة القديمة المشتركة على هذا النطاق ثم إعادة التحميل مرة واحدة */
+(function(){
+  if(!('caches' in window)) return;
+  var FLAG='dc_cache_migrated_v1';
+  try{ if(localStorage.getItem(FLAG)) return; }catch(e){ return; }
+  caches.keys().then(function(ks){
+    var old=ks.filter(function(k){ return k.indexOf('khaled-clinic-')===0; });
+    if(!old.length){ try{localStorage.setItem(FLAG,'1');}catch(e){} return null; }
+    return Promise.all(old.map(function(k){ return caches.delete(k); })).then(function(){
+      try{localStorage.setItem(FLAG,'1');}catch(e){}
+      if(navigator.serviceWorker && navigator.serviceWorker.getRegistrations){
+        navigator.serviceWorker.getRegistrations().then(function(rs){ rs.forEach(function(r){ try{r.update();}catch(e){} }); });
+      }
+      setTimeout(function(){ location.reload(); }, 400);
+    });
+  }).catch(function(){});
+})();
+</script>
 <body>
 <header class="app-head">
   <div class="wrap">
